@@ -1,0 +1,71 @@
+.sidebar {
+  width: 240px; flex-shrink: 0;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  padding: 20px 12px;
+  height: 100vh; position: sticky; top: 0;
+}
+
+.sidebar-logo {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 12px 16px;
+}
+.logo-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), #5b4ed8);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 16px; color: #fff;
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+.logo-text { font-weight: 800; font-size: 18px; letter-spacing: -0.5px; }
+
+.sidebar-divider { height: 1px; background: var(--border); margin: 0 0 16px; }
+
+.sidebar-section-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--text-muted);
+  padding: 0 12px; margin-bottom: 6px;
+}
+
+.sidebar-nav { display: flex; flex-direction: column; gap: 2px; }
+
+.sidebar-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: var(--radius-md);
+  color: var(--text-secondary); font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: var(--transition);
+}
+.sidebar-link:hover { background: var(--bg-hover); color: var(--text-primary); text-decoration: none; }
+.sidebar-link.active {
+  background: var(--accent-glow);
+  color: var(--accent-light);
+  font-weight: 600;
+}
+.sidebar-icon { font-size: 16px; width: 20px; text-align: center; }
+
+.sidebar-spacer { flex: 1; }
+
+.sidebar-user {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px; border-radius: var(--radius-md);
+  border: 1px solid var(--border); background: var(--bg-card);
+  margin-top: 12px;
+}
+.sidebar-user-info { flex: 1; min-width: 0; }
+.sidebar-user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.sidebar-logout {
+  background: none; border: none; color: var(--text-muted); cursor: pointer;
+  font-size: 16px; padding: 4px; border-radius: 6px; transition: var(--transition);
+  flex-shrink: 0;
+}
+.sidebar-logout:hover { color: var(--red); background: rgba(248,113,113,0.1); }
+
+@media (max-width: 768px) {
+  .sidebar { width: 60px; }
+  .logo-text, .sidebar-section-label, .sidebar-link span:not(.sidebar-icon),
+  .sidebar-user-info, .sidebar-logout { display: none; }
+  .sidebar-link { justify-content: center; padding: 12px; }
+  .sidebar-user { justify-content: center; }
+}
