@@ -4,21 +4,13 @@ builder = "NIXPACKS"
 [build.env]
 NODE_ENV = "production"
 
-[[services]]
-name = "ethara-backend"
-source = "backend"
-startCommand = "node src/index.js"
+[deploy]
+startCommand = "npm start"
 healthcheckPath = "/health"
+healthcheckTimeout = 100
 
-[services.envVars]
-NODE_ENV      = "production"
-JWT_SECRET    = { generate = { passphrase = true } }
+[env]
+NODE_ENV = "production"
+JWT_SECRET = { generate = { passphrase = true } }
 JWT_EXPIRES_IN = "7d"
-DATABASE_URL  = { fromDatabase = { name = "ethara-db", property = "DATABASE_URL" } }
-CLIENT_URL    = "https://ethara-frontend.up.railway.app"
-
-[[services]]
-name = "ethara-frontend"
-source = "frontend"
-buildCommand  = "npm install && npm run build"
-startCommand  = "npx serve dist -p $PORT"
+DATABASE_URL = { fromDatabase = { name = "ethara-db", property = "DATABASE_URL" } }
